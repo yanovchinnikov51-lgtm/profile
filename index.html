@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WEINK1 | Music Producer & Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/framer-motion/10.16.4/framer-motion.umd.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #ff0000;
+            --background: #050505;
+        }
+        body {
+            background-color: var(--background);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .text-glow {
+            text-shadow: 0 0 15px rgba(255, 0, 0, 0.5);
+        }
+        .border-glow {
+            box-shadow: 0 0 20px rgba(255, 0, 0, 0.1);
+        }
+        @keyframes spin-slow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .animate-spin-slow {
+            animation: spin-slow 10s linear infinite;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: var(--primary);
+            border-radius: 10px;
+        }
+        #snow-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4">
+    <canvas id="snow-canvas"></canvas>
+
+    <div class="relative z-10 w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-8 my-12">
+        <!-- Profile Column -->
+        <div class="md:col-span-5 space-y-6">
+            <div class="glass-panel rounded-3xl p-8 text-center border-glow relative overflow-hidden">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-red-600 to-transparent"></div>
+                
+                <div class="relative mx-auto w-32 h-32 mb-6">
+                    <div class="absolute inset-0 rounded-full border-2 border-red-600/30 animate-spin-slow"></div>
+                    <img id="avatar" src="/images/profile.jpg" class="w-full h-full object-cover rounded-full border-4 border-black/50 shadow-2xl relative z-10">
+                </div>
+
+                <h1 class="text-4xl font-black mb-2 text-glow">WEINK1</h1>
+                <p class="text-red-600 font-mono text-xs tracking-widest uppercase mb-6 border-b border-red-600/20 pb-4 inline-block">Music Producer</p>
+                
+                <p class="text-gray-400 font-light mb-8">
+                    Биты, Сайты, Приложения, Кодирование.<br>
+                    <span class="text-white font-medium">Пишите в ЛС для сотрудничества.</span>
+                </p>
+
+                <div class="flex flex-wrap justify-center gap-2 mb-8">
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono tracking-widest text-red-500">BEATS</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono tracking-widest text-red-500">CODE</span>
+                    <span class="px-3 py-1 bg-white/5 border border-white/10 rounded-full text-[10px] font-mono tracking-widest text-red-500">DESIGN</span>
+                </div>
+
+                <a href="https://t.me/WEINK1" target="_blank" class="block w-full py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold tracking-widest transition-all">CONTACT ME</a>
+            </div>
+
+            <div class="space-y-3">
+                <a href="https://t.me/WEINK1" target="_blank" class="flex items-center gap-4 p-4 glass-panel rounded-xl hover:bg-white/5 transition-all">
+                    <div class="p-2 bg-blue-500/20 text-blue-400 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69.01-.03.01-.14-.07-.2-.08-.06-.19-.04-.27-.02-.12.02-1.96 1.25-5.54 3.69-.52.36-1 .53-1.42.52-.47-.01-1.37-.26-2.03-.48-.82-.27-1.47-.42-1.42-.88.03-.24.36-.48.99-.74 3.84-1.67 6.39-2.77 7.64-3.3 3.64-1.53 4.4-.1.8 1.15z"/></svg>
+                    </div>
+                    <span class="font-bold text-gray-400">@WEINK1</span>
+                </a>
+                <a href="https://soundcloud.com/weink1" target="_blank" class="flex items-center gap-4 p-4 glass-panel rounded-xl hover:bg-white/5 transition-all">
+                    <div class="p-2 bg-orange-500/20 text-orange-500 rounded-lg">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.4c.58 0 1.04-.46 1.04-1.04v-2.18c0-.58-.46-1.04-1.04-1.04-.15 0-.29.03-.42.09-.13-.06-.27-.09-.42-.09-.58 0-1.04.46-1.04 1.04v.2c0 .58-.46 1.04-1.04 1.04s-1.04-.46-1.04-1.04v-4.11c0-.58-.46-1.04-1.04-1.04s-1.04.46-1.04 1.04v4.11c0 .58-.46 1.04-1.04 1.04s-1.04-.46-1.04-1.04V8.87c0-.58-.46-1.04-1.04-1.04s-1.05.46-1.05 1.04zm-1.05 3.12V17h1.05v-5.01h-1.05zm-1.04 2.08V17h1.04v-2.93h-1.04zm-1.04 1.04V17h1.04v-1.89h-1.04zm-1.04.52V17h1.04v-1.37h-1.04zm-1.04.31V17h1.04v-1.06h-1.04zm-1.05.21V17h1.05v-.85h-1.05zM3 15.65V17h1.04v-1.35H3z"/></svg>
+                    </div>
+                    <span class="font-bold text-gray-400">SoundCloud</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Player Column -->
+        <div class="md:col-span-7 space-y-8">
+            <div class="space-y-4">
+                <h2 class="text-2xl font-bold flex items-center gap-3">
+                    <span class="w-2 h-8 bg-red-600"></span>
+                    LATEST BEATS
+                </h2>
+                
+                <div id="player-container" class="glass-panel rounded-2xl p-6 space-y-6">
+                    <div class="flex items-center gap-4">
+                        <div id="disc" class="w-16 h-16 rounded-full border-2 border-red-600/30 flex items-center justify-center bg-black">
+                            <svg class="w-8 h-8 text-red-600/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 10a1 1 0 011-1h4a1 1 0 011 1v4a1 1 0 01-1 1H10a1 1 0 01-1-1v-4z"/></svg>
+                        </div>
+                        <div class="flex-1">
+                            <h3 id="current-title" class="text-xl font-bold truncate">Don't Stop Ma Boy</h3>
+                            <p class="text-xs text-red-600 font-mono">WEINK1</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2">
+                        <div class="h-1 bg-white/10 rounded-full overflow-hidden">
+                            <div id="progress" class="h-full bg-red-600 w-0"></div>
+                        </div>
+                        <div class="flex justify-between text-[10px] font-mono text-gray-500">
+                            <span id="current-time">0:00</span>
+                            <span id="duration">0:00</span>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-center gap-8">
+                        <button id="prev" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 6h2v12H6zm3.5 6L18 6v12z"/></svg></button>
+                        <button id="play-pause" class="w-14 h-14 bg-red-600 rounded-full flex items-center justify-center text-black hover:scale-105 transition-all">
+                            <svg id="play-icon" class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <svg id="pause-icon" class="w-6 h-6 hidden" fill="currentColor" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></svg>
+                        </button>
+                        <button id="next" class="text-gray-400 hover:text-white"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg></button>
+                    </div>
+                </div>
+
+                <div id="playlist" class="glass-panel rounded-xl max-h-60 overflow-y-auto custom-scrollbar p-2 space-y-1">
+                    <!-- Tracks will be injected here -->
+                </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4">
+                <div class="glass-panel p-5 rounded-xl border border-white/5">
+                    <h3 class="font-bold text-sm mb-1">Beatmaking</h3>
+                    <p class="text-[10px] text-gray-500">Dark trap & ambient soundscapes</p>
+                </div>
+                <div class="glass-panel p-5 rounded-xl border border-white/5">
+                    <h3 class="font-bold text-sm mb-1">Development</h3>
+                    <p class="text-[10px] text-gray-500">React, Node, Fullstack web apps</p>
+                </div>
+            </div>
+
+            <footer class="pt-8 text-center md:text-right">
+                <p class="text-[10px] font-mono text-gray-600 tracking-widest uppercase">©WEINK1.все права защищены</p>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Snow Effect
+        const canvas = document.getElementById('snow-canvas');
+        const ctx = canvas.getContext('2d');
+        let width, height, snowflakes = [];
+
+        function resize() {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        }
+
+        class Snowflake {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * width;
+                this.y = Math.random() * height - height;
+                this.size = Math.random() * 2 + 1;
+                this.speed = Math.random() * 1 + 0.5;
+                this.velX = Math.random() * 0.5 - 0.25;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += this.velX;
+                if (this.y > height) this.reset();
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.6)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initSnow() {
+            resize();
+            for (let i = 0; i < 150; i++) snowflakes.push(new Snowflake());
+            function animate() {
+                ctx.clearRect(0, 0, width, height);
+                snowflakes.forEach(s => { s.update(); s.draw(); });
+                requestAnimationFrame(animate);
+            }
+            animate();
+        }
+        window.addEventListener('resize', resize);
+        initSnow();
+
+        // Audio Player
+        const tracks = [
+            { title: "Don't Stop Ma Boy", url: "/music/track1.mp3" },
+            { title: "Beat #2 (Sample)", url: "/music/track1.mp3" },
+            { title: "Future Sounds", url: "/music/track1.mp3" }
+        ];
+
+        let currentIndex = 0;
+        let sound = null;
+
+        const playBtn = document.getElementById('play-pause');
+        const playIcon = document.getElementById('play-icon');
+        const pauseIcon = document.getElementById('pause-icon');
+        const progress = document.getElementById('progress');
+        const currentTimeEl = document.getElementById('current-time');
+        const durationEl = document.getElementById('duration');
+        const titleEl = document.getElementById('current-title');
+        const disc = document.getElementById('disc');
+
+        function formatTime(secs) {
+            const mins = Math.floor(secs / 60);
+            const s = Math.floor(secs % 60);
+            return `${mins}:${s < 10 ? '0' : ''}${s}`;
+        }
+
+        function loadTrack(index) {
+            if (sound) sound.unload();
+            currentIndex = index;
+            const track = tracks[index];
+            titleEl.textContent = track.title;
+            
+            sound = new Howl({
+                src: [track.url],
+                html5: true,
+                onplay: () => {
+                    playIcon.classList.add('hidden');
+                    pauseIcon.classList.remove('hidden');
+                    disc.classList.add('animate-spin');
+                },
+                onpause: () => {
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                    disc.classList.remove('animate-spin');
+                },
+                onstop: () => {
+                    playIcon.classList.remove('hidden');
+                    pauseIcon.classList.add('hidden');
+                    disc.classList.remove('animate-spin');
+                },
+                onend: nextTrack
+            });
+
+            updatePlaylistUI();
+        }
+
+        function togglePlay() {
+            if (!sound) loadTrack(currentIndex);
+            if (sound.playing()) sound.pause();
+            else sound.play();
+        }
+
+        function nextTrack() {
+            currentIndex = (currentIndex + 1) % tracks.length;
+            loadTrack(currentIndex);
+            sound.play();
+        }
+
+        function prevTrack() {
+            currentIndex = (currentIndex - 1 + tracks.length) % tracks.length;
+            loadTrack(currentIndex);
+            sound.play();
+        }
+
+        function updateProgress() {
+            if (sound && sound.playing()) {
+                const seek = sound.seek() || 0;
+                const duration = sound.duration() || 0;
+                progress.style.width = `${(seek / duration) * 100}%`;
+                currentTimeEl.textContent = formatTime(seek);
+                durationEl.textContent = formatTime(duration);
+            }
+            requestAnimationFrame(updateProgress);
+        }
+
+        function updatePlaylistUI() {
+            const playlist = document.getElementById('playlist');
+            playlist.innerHTML = '';
+            tracks.forEach((t, i) => {
+                const div = document.createElement('div');
+                div.className = `p-3 rounded-lg cursor-pointer flex justify-between items-center ${i === currentIndex ? 'bg-red-600/10 border border-red-600/20' : 'hover:bg-white/5'}`;
+                div.innerHTML = `
+                    <span class="text-sm ${i === currentIndex ? 'text-white' : 'text-gray-500'}">${t.title}</span>
+                    ${i === currentIndex ? '<span class="text-[8px] text-red-600 font-mono">PLAYING</span>' : ''}
+                `;
+                div.onclick = () => { loadTrack(i); sound.play(); };
+                playlist.appendChild(div);
+            });
+        }
+
+        playBtn.onclick = togglePlay;
+        document.getElementById('next').onclick = nextTrack;
+        document.getElementById('prev').onclick = prevTrack;
+
+        loadTrack(0);
+        updateProgress();
+    </script>
+</body>
+</html>
